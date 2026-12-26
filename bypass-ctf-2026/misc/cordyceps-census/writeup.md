@@ -2,11 +2,11 @@
 
 | Field | Value |
 | --- | --- |
-| **Category** | Misc / Algorithmic & Crypto Gauntlet |
+| **Category** | Miscellaneous |
 | **Points** | 200 |
 | **Author** | `jasuskixd` |
-| **Challenge File** | [`challenge/Cordyceps_Census.csv`](challenge/Cordyceps_Census.csv) |
-| **Solvers** | [`solve/cc_harness.py`](solve/cc_harness.py), [`solve/cc_runner.py`](solve/cc_runner.py), [`solve/cc_solvers.py`](solve/cc_solvers.py), [`solve/answers.json`](solve/answers.json) |
+| **Challenge File** | [`challenge/Cordyceps_Census.csv`](challenge/Cordyceps_Census.csv) (`1,779,901` B multi-record CSV archive) |
+| **Solvers** | [`solve/cc_harness.py`](solve/cc_harness.py), [`solve/cc_runner.py`](solve/cc_runner.py), [`solve/cc_solvers.py`](solve/cc_solvers.py) (`243 KB`), [`solve/answers.json`](solve/answers.json) |
 | **Flag** | `BYPASS_CTF{cordyceps_census_d2cb6be32e9057854b43abc5ade69799}` |
 
 ---
@@ -19,22 +19,31 @@
 
 ---
 
-## Stage 1 — CSV Sudoku Dispatch & Archive Reassembly
+## Tools & Libraries Used
 
-`Cordyceps_Census.csv` contains typed rows (`control`, `grid`, `glyph`, `archive`):
+- **Python 3 (`csv`, `base64`, `hashlib`, `zlib`, `struct`, `json`, `heapq`, `wave`, `itertools`, `math`, `random`) + NumPy**:
+  - [`solve/cc_harness.py`](solve/cc_harness.py): Parses the 1.78 MB CSV (increasing `csv.field_size_limit(10**7)` so large base64 archive rows never trigger Python's default 128 KB CSV field limit), solves the Stage 1 Sudoku dispatch, reassembles chunked `archive` rows, and handles `SHAKE256("CC" ...)` decryption.
+  - [`solve/cc_solvers.py`](solve/cc_solvers.py) (`243,341` bytes): Self-contained solver library implementing every algorithmic, cryptographic, geometric, DSP, and forensic puzzle family encountered across all 108 sub-puzzles.
+  - [`solve/cc_runner.py`](solve/cc_runner.py) & [`solve/answers.json`](solve/answers.json): Orchestrator and verified canonical answer cache covering all 55 chained records.
 
-1. **Control Header:** Specifies `domain = "CC"`, `count = 55`, and CSV-encoded chained records.
-2. **9×9 Sudoku & Glyph Indexing:** Solving the exact 9×9 Sudoku encoded in `grid` rows and indexing the 57 `glyph` rows with the solved Sudoku digits yields the initial dispatch token:
+---
+
+## Stage 1 — CSV Structure, 9×9 Sudoku Dispatch & Archive Reassembly
+
+Inspecting [`challenge/Cordyceps_Census.csv`](challenge/Cordyceps_Census.csv) shows four typed record kinds:
+1. **`control`:** Declares `domain = "CC"`, `count = 55`, and the `SHAKE256("CC" || u32be(seq) || prev_answers_utf8)` + `zlib` archive scheme.
+2. **`grid`:** Encodes a classical 9×9 Sudoku puzzle. Solving it via MRV (minimum remaining values) bitmask backtracking in [`solve/cc_harness.py`](solve/cc_harness.py) yields the unique completed 9×9 digit grid in <1 ms.
+3. **`glyph` (57 rows):** Each row maps a cell coordinate `(r, c)` and digit-indexed character table to one character of the dispatch string. Indexing each `glyph` row with the solved Sudoku digit at `(r, c)` produces the verified 57-byte initial dispatch:
    ```text
    DISPATCH-835D797EDFF39EC7FEA0C21742B17BCAF687E1686DB47A42
    ```
-3. **Archive Reassembly:** Joining base64-fragmented `archive` rows keyed by `sequence:part:total` reconstructs all 55 encrypted records.
+4. **`archive`:** Base64-encoded ciphertext fragments tagged `sequence:part:total`. Grouping by `sequence`, sorting by `part`, concatenating, and base64-decoding reconstructs all 55 encrypted records cleanly.
 
 ---
 
 ## Stage 2 — 55-Record Chained Archive (`domain = "CC"`)
 
-Each record $i \in [1, 55]$ is decrypted by XORing with `SHAKE256("CC" || u32be(i) || prev_answers_utf8)` and zlib-inflating into a CSV containing two algorithmic/cryptographic/DSP/forensic sub-puzzles.
+Each record $i \in [1, 55]$ decrypts via `SHAKE256("CC" || u32be(i) || prev_answers_utf8)` + `zlib` into an inner CSV defining two sub-puzzles (`Sub-Puzzle 0`, `Sub-Puzzle 1`), totaling 108 sub-puzzles across Records `1..54` (with Records `48..54` repeating earlier families).
 
 | Record | Sub-Puzzle 0 | Sub-Puzzle 1 |
 | :---: | --- | --- |
@@ -93,7 +102,26 @@ Each record $i \in [1, 55]$ is decrypted by XORing with `SHAKE256("CC" || u32be(
 | 53 | Fragmented Seating | Carry Cipher |
 | 54 | Twofold Inventory | Drift Register |
 
-Submitting Record 54's answers decrypted terminal Record 55 directly to the UTF-8 flag.
+### Notable Spatial, Graph & Algorithmic Solvers Unique to `cc_solvers.py`
+- **Survey, Geometry & Visibility Puzzles (`Line of Sight`, `Anonymous Landmarks`, `Walking Survey`, `Anisotropic Survey`, `Meridian Ash`, `Relative Datum`, `Cold Constellation`, `Perspective Survey`):**
+  - `Line of Sight` & `Anonymous Landmarks`: Recovers observer coordinates / anonymous landmark correspondence from bearing angles and occlusion/visibility sets via geometric triangulation & invariant angle-difference matching.
+  - `Walking Survey` & `Anisotropic Survey`: Calibrates unknown per-axis scaling/rotation/drift parameters across noisy odometry legs and range bearings using outlier-resistant RANSAC + exact least squares / rational solvers.
+- **Constrained Curfew & Transit Routing (`Violet Transit: Curfew Network`, `Blackout Timetable`, `Locked Circuit`, `Single-Pass Itinerary`, `Reservoir Relay`):**
+  - `Violet Transit: Curfew Network`: Time-expanded state-space Dijkstra honoring per-edge curfew intervals, transfer windows, and resource/voucher budgets with exact lexicographic tie-breaking.
+- **Record Reconciliation & Entity Resolution (`Alias Notebooks`, `Copper Ledger`, `Last Logbook`, `Directory Rollback`, `Archive of Echoes`):**
+  - `Alias Notebooks`: Resolves aliased entity identifiers across multiple noisy ledgers via bipartite signature matching and consistency propagation.
+- **Coding, Crypto, DSP & Combinatorics:** Covers Berlekamp–Welch (`Stripe Morgue`, `Numbered Shares`), Cantor–Zassenhaus (`Root Register`), Pohlig–Hellman (`Exponent Ledger`), De Bruijn circular assembly (`Circular Bloom`), morphological dialect inference (`Sable Grammar`), weighted CYK (`Weighted Syntax`), 7×7 damaged jigsaw (`Mosaic of Salt`), 24×24 nonogram (`Ivory Mosaic`), Meet-in-the-Middle (`Twofold Inventory`, `Subset Transcript`), and pilot-calibrated radio DSP (`Quiet Carrier`, `Phantom Choir`, `Spectrum Card`).
+
+---
+
+## Reproduction
+
+```bash
+# Runs Stage 1 Sudoku dispatch + replays/verifies all 55 chained records
+python3 solve/cc_runner.py
+```
+
+Submitting Record 54's canonical answers decrypted terminal Record 55 directly to the UTF-8 flag.
 
 ---
 
