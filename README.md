@@ -1,62 +1,43 @@
-# Bypass CTF 2026 — Writeups & Solvers
+# CTF Writeups
 
-Complete, detailed writeups, standalone solver scripts, intermediate verification artifacts, and original challenge files for **16 solved challenges (2,300 points)** from **Bypass CTF 2026** (AIT Pune).
+A structured archive of Capture The Flag (CTF) writeups, solver scripts, and challenge artifacts by [`@m1kro04`](https://github.com/m1kro04).
 
-## Solved Challenges Summary
-
-| # | Category | Challenge | Points | Author | Writeup | Flag |
-| :-: | --- | --- | :-: | --- | --- | --- |
-| 1 | Crypto | **The Broken Compass** | 150 | `4N5H-007` | [writeup.md](crypto/the-broken-compass/writeup.md) | `BYPASS_CTF{IT_WAS_TURNING_GRILLE_CIPHER_007}` |
-| 2 | Crypto | **The Vaccine Courier** | 100 | `jasuskixd` | [writeup.md](crypto/the-vaccine-courier/writeup.md) | `BYPASS_CTF{50m3wh3r3_83y0nd_7h3_w4ll}` |
-| 3 | Forensics | **Dead Air Hymn** | 200 | `jasuskixd` | [writeup.md](forensics/dead-air-hymn/writeup.md) | `BYPASS_CTF{dead_air_hymn_1d946854842a069aa56e4dec90da72fb}` |
-| 4 | Forensics | **Firefly Radio Silence** | 150 | `jasuskixd` | [writeup.md](forensics/firefly-radio-silence/writeup.md) | `BYPASS_CTF{7h3_57471c_l34rn3d_70_51n9}` |
-| 5 | Forensics | **Quarantine Ward Six** | 100 | `jasuskixd` | [writeup.md](forensics/quarantine-ward-six/writeup.md) | `BYPASS_CTF{7h3_d00r5_cl053d_47_d4wn}` |
-| 6 | Forensics | **The Last Exposure** | 100 | `4N5H-007` | [writeup.md](forensics/the-last-exposure/writeup.md) | `BYPASS_CTF{th3_c4m3r4_n3v3r_bl1nk3d}` |
-| 7 | Forensics | **WLF Courier Intercept** | 100 | `jasuskixd` | [writeup.md](forensics/wlf-courier-intercept/writeup.md) | `BYPASS_CTF{7h3_3mp7y_ch4nn3l_r3m41n5}` |
-| 8 | Hardware | **Emergency Interlock** | 100 | `jasuskixd` | [writeup.md](hardware/emergency-interlock/writeup.md) | `BYPASS_CTF{0n3_m0r3_h34r78347}` |
-| 9 | Hardware | **Feral Circuit** | 200 | `jasuskixd` | [writeup.md](hardware/feral-circuit/writeup.md) | `BYPASS_CTF{feral_circuit_73fbfc602356d5cc79253748c5511ec1}` |
-| 10 | Hardware | **Saint Mary's Circuit** | 150 | `jasuskixd` | [writeup.md](hardware/saint-marys-circuit/writeup.md) | `BYPASS_CTF{7h3_pul53_r3fu53d_70_d13}` |
-| 11 | Misc | **Cordyceps Census** | 200 | `jasuskixd` | [writeup.md](misc/cordyceps-census/writeup.md) | `BYPASS_CTF{cordyceps_census_d2cb6be32e9057854b43abc5ade69799}` |
-| 12 | Misc | **Seraphite Headcount** | 100 | `jasuskixd` | [writeup.md](misc/seraphite-headcount/writeup.md) | `BYPASS_CTF{n0_0n3_15_ju57_4_num83r}` |
-| 13 | Reverse | **Firefly Infected Trials** | 150 | `jasuskixd` | [writeup.md](reverse/firefly-infected-trials/writeup.md) | `BYPASS_CTF{7h3_1mp05518l3_m4ch1n3_dr34m3d}` |
-| 14 | Reverse | **Hollow Automaton** | 200 | `jasuskixd` | [writeup.md](reverse/hollow-automaton/writeup.md) | `BYPASS_CTF{hollow_automaton_02be89f94ee7acaa85671ca7c3b50e9f}` |
-| 15 | Steganography | **The Colours We Lost** | 150 | `4N5H-007` | [writeup.md](steganography/the-colours-we-lost/writeup.md) | `BYPASS_CTF{18.607,73.875}` |
-| 16 | Steganography | **The Drawer Ledger** | 150 | `jasuskixd` | [writeup.md](steganography/the-drawer-ledger/writeup.md) | `BYPASS_CTF{l457_5p00n_54v3d_c1v1l1z4710n}` |
-
-**Total Points Documented:** `2,300`
+Each competition lives in its own top-level directory with a dedicated `README.md`, organized internally by challenge category (`crypto/`, `forensics/`, `hardware/`, `misc/`, `pwn/`, `reverse/`, `steganography/`, `web/`, etc.).
 
 ---
 
-## Repository Structure
+## Competitions
+
+| Competition | Date | Solved Tasks | Total Points | Categories Covered | Directory |
+| --- | :---: | :-: | :-: | --- | --- |
+| **Bypass CTF 2026** (AIT Pune) | 2026 | 16 | 2,300 | Crypto, Forensics, Hardware, Misc, Reverse, Steganography | [`bypass-ctf-2026/`](bypass-ctf-2026/README.md) |
+
+---
+
+## Repository Layout
 
 ```text
-Bypass-CTF-2026-Writeups/
-├── crypto/
-│   ├── the-broken-compass/
-│   └── the-vaccine-courier/
-├── forensics/
-│   ├── dead-air-hymn/
-│   ├── firefly-radio-silence/
-│   ├── quarantine-ward-six/
-│   ├── the-last-exposure/
-│   └── wlf-courier-intercept/
-├── hardware/
-│   ├── emergency-interlock/
-│   ├── feral-circuit/
-│   └── saint-marys-circuit/
-├── misc/
-│   ├── cordyceps-census/
-│   └── seraphite-headcount/
-├── reverse/
-│   ├── firefly-infected-trials/
-│   └── hollow-automaton/
-└── steganography/
-    ├── the-colours-we-lost/
-    └── the-drawer-ledger/
+ctf-writeups/
+├── README.md
+└── <ctf-event-slug>/
+    ├── README.md                  # Event overview, scoreboard & task index
+    └── <category>/
+        └── <challenge-slug>/
+            ├── writeup.md         # Detailed step-by-step analysis & flag
+            ├── challenge/         # Original challenge file(s)
+            ├── solve/             # Solver scripts (Python/C/C++) & helpers
+            └── assets/            # Extracted forensic/visual evidence (optional)
 ```
 
-Each task folder contains:
-- `writeup.md` — Detailed technical analysis, mathematical derivations, complete stage/record inventories, and flag verification.
-- `challenge/` — Original challenge artifact(s).
-- `solve/` — Solver scripts (Python, C, C++), helpers, and verified stage caches.
-- `assets/` — Extracted visual forensic/steganographic evidence images (where applicable).
+---
+
+## Latest Event Highlight — [Bypass CTF 2026](bypass-ctf-2026/README.md)
+
+| Category | Challenges |
+| --- | --- |
+| **Crypto** | [The Broken Compass](bypass-ctf-2026/crypto/the-broken-compass/writeup.md) (150), [The Vaccine Courier](bypass-ctf-2026/crypto/the-vaccine-courier/writeup.md) (100) |
+| **Forensics** | [Dead Air Hymn](bypass-ctf-2026/forensics/dead-air-hymn/writeup.md) (200), [Firefly Radio Silence](bypass-ctf-2026/forensics/firefly-radio-silence/writeup.md) (150), [Quarantine Ward Six](bypass-ctf-2026/forensics/quarantine-ward-six/writeup.md) (100), [The Last Exposure](bypass-ctf-2026/forensics/the-last-exposure/writeup.md) (100), [WLF Courier Intercept](bypass-ctf-2026/forensics/wlf-courier-intercept/writeup.md) (100) |
+| **Hardware** | [Feral Circuit](bypass-ctf-2026/hardware/feral-circuit/writeup.md) (200), [Saint Mary's Circuit](bypass-ctf-2026/hardware/saint-marys-circuit/writeup.md) (150), [Emergency Interlock](bypass-ctf-2026/hardware/emergency-interlock/writeup.md) (100) |
+| **Misc** | [Cordyceps Census](bypass-ctf-2026/misc/cordyceps-census/writeup.md) (200), [Seraphite Headcount](bypass-ctf-2026/misc/seraphite-headcount/writeup.md) (100) |
+| **Reverse** | [Hollow Automaton](bypass-ctf-2026/reverse/hollow-automaton/writeup.md) (200), [Firefly Infected Trials](bypass-ctf-2026/reverse/firefly-infected-trials/writeup.md) (150) |
+| **Steganography** | [The Colours We Lost](bypass-ctf-2026/steganography/the-colours-we-lost/writeup.md) (150), [The Drawer Ledger](bypass-ctf-2026/steganography/the-drawer-ledger/writeup.md) (150) |
