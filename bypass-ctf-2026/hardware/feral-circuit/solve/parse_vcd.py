@@ -1,7 +1,8 @@
+import os
 import json, struct, zlib, hashlib
 from collections import Counter
 
-VCD_PATH = "/home/mikro/Documents/ctf_s/Feral_Circuit.vcd"
+VCD_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Feral_Circuit.vcd")
 
 def parse_vcd(path):
     state = {'A': 0, 'B': 0, 'C': 0, 'D': 0, 'E': 0}

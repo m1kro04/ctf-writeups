@@ -1,8 +1,9 @@
+import os
 import json, sys, base64, io, struct, zlib
 from collections import defaultdict, Counter
 from PIL import Image
 import numpy as np
-sys.path.insert(0, "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cvm
 
 recs = cvm.get_stage(20)

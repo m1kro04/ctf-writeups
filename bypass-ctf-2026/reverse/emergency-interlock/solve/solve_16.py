@@ -5,7 +5,7 @@ import os
 import subprocess
 from notes_helper import load_vcd_meta, decrypt_page
 
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/711c14cd-c294-46da-a7ce-10d920a6ec1c/scratch"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 PAGES_DIR = os.path.join(SCRATCH, "pages")
 ctrl, notes, _ = load_vcd_meta()
 

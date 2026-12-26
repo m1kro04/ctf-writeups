@@ -1,8 +1,8 @@
 import struct, hashlib, zlib, json, os
 import numpy as np
 
-INNER_WAV = '/home/mikro/.gemini/antigravity/brain/310e8aa9-2215-4e8a-8744-ff0fbd21eb83/scratch/Firefly_Radio_Silence_inner.wav'
-SCRATCH = '/home/mikro/.gemini/antigravity/brain/310e8aa9-2215-4e8a-8744-ff0fbd21eb83/scratch'
+INNER_WAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Firefly_Radio_Silence_inner.wav")
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 DISPATCH = "DISPATCH-6BF8878E29E77858F898C3F0A5BF922B5544684FA871AB5C"
 
 def load_entries():

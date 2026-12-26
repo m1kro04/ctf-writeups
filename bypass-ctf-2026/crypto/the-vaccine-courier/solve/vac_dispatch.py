@@ -1,8 +1,9 @@
+import os
 import json, hashlib, zlib, struct, base64, itertools, random, subprocess
 from collections import Counter, defaultdict
 import solvers
 
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/1cc03375-1554-422c-ba7e-6de36e9f19da/scratch"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 
 def solve_binary_lattice(ev):
     c1 = ev[0]["json"]

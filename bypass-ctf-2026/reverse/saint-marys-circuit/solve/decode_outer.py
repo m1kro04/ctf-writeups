@@ -1,3 +1,4 @@
+import os
 import base64
 import hashlib
 import hmac
@@ -5,8 +6,8 @@ import json
 import struct
 import zlib
 
-VCD_PATH = "/home/mikro/Documents/ctf_s/Saint_Marys_Circuit.vcd"
-OUT_INNER = "/home/mikro/.gemini/antigravity/brain/50b4eb49-973c-4f33-93d2-b223fa6fcd01/scratch/inner_circuit.vcd"
+VCD_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Saint_Marys_Circuit.vcd")
+OUT_INNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inner_circuit.vcd")
 
 config = None
 sealed_b64 = None

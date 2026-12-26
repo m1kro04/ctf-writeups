@@ -1,6 +1,7 @@
+import os
 import json, sys, hashlib, itertools, random
 from collections import Counter
-sys.path.insert(0, "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cvm
 
 recs = cvm.get_stage(3)
@@ -206,8 +207,8 @@ int main() {
     return 1;
 }
 '''
-    cpp_path = "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch/ransac257.cpp"
-    bin_path = "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch/ransac257"
+    cpp_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cpp", "ransac257.cpp")
+    bin_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cpp", "ransac257")
     open(cpp_path, "w").write(cpp)
     subprocess.run(["g++", "-O3", cpp_path, "-o", bin_path], check=True)
     inp = [str(len(probes))]

@@ -7,8 +7,8 @@ import os
 import struct
 import zlib
 
-CSV_PATH = "/home/mikro/Documents/ctf_s/Cordyceps_Census.csv"
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/50b4eb49-973c-4f33-93d2-b223fa6fcd01/scratch/cc"
+CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Cordyceps_Census.csv")
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(SCRATCH, exist_ok=True)
 CACHE_PATH = os.path.join(SCRATCH, "archive_cache.json")
 ANS_PATH = os.path.join(SCRATCH, "answers.json")

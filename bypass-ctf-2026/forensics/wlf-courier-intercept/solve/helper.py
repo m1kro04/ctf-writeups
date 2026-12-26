@@ -1,6 +1,7 @@
+import os
 import json, base64, hashlib, hmac, struct, zlib
 
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/1cc03375-1554-422c-ba7e-6de36e9f19da/scratch"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 
 def load_notes():
     with open(f"{SCRATCH}/notes.json") as f:

@@ -1,6 +1,7 @@
+import os
 import json, hashlib, struct, zlib
 
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/1cc03375-1554-422c-ba7e-6de36e9f19da/scratch"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 with open(f"{SCRATCH}/ff_archive.json") as f:
     ARCH = json.load(f)
 

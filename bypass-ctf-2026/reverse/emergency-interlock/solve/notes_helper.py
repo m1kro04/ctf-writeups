@@ -1,3 +1,4 @@
+import os
 import base64
 import hashlib
 import hmac
@@ -5,7 +6,7 @@ import json
 import struct
 import zlib
 
-VCD_PATH = "/home/mikro/Documents/ctf_s/Emergency_Interlock.vcd"
+VCD_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Emergency_Interlock.vcd")
 
 def load_vcd_meta():
     with open(VCD_PATH) as f:

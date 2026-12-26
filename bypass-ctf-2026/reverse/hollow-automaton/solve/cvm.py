@@ -1,7 +1,7 @@
 import struct, zlib, hashlib, json, os, sys
 
-CVM_PATH = "/home/mikro/Documents/ctf_s/Hollow_Automaton.cvm"
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch"
+CVM_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Hollow_Automaton.cvm")
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 ANS_FILE = os.path.join(SCRATCH, "answers.json")
 STAGES_DIR = os.path.join(SCRATCH, "stages")
 os.makedirs(STAGES_DIR, exist_ok=True)

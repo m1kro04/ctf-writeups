@@ -1,7 +1,7 @@
 import json, os, struct, zlib, hashlib, pickle
 
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/ae901524-1c42-4475-952b-3e0d76571f6b/scratch"
-VCD_PATH = "/home/mikro/Documents/ctf_s/Feral_Circuit.vcd"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
+VCD_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Feral_Circuit.vcd")
 CACHE_PATH = os.path.join(SCRATCH, "vcd_cache.pkl")
 STATE_PATH = os.path.join(SCRATCH, "state.json")
 

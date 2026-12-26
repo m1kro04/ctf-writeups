@@ -4,7 +4,7 @@ import os
 import struct
 import zlib
 
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/50b4eb49-973c-4f33-93d2-b223fa6fcd01/scratch"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 INNER_VCD = os.path.join(SCRATCH, "inner_circuit.vcd")
 CACHE_PATH = os.path.join(SCRATCH, "archive_cache.json")
 STATE_PATH = os.path.join(SCRATCH, "answers.json")

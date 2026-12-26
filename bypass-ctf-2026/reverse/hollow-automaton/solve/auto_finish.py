@@ -1,5 +1,5 @@
 import os, sys, json
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRATCH)
 import cvm
 

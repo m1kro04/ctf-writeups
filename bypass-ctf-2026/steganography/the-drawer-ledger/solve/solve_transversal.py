@@ -1,9 +1,10 @@
+import os
 import json, struct, hashlib, hmac
 import numpy as np
 from scipy.sparse import csc_matrix
 from scipy.optimize import milp, LinearConstraint, Bounds
 
-out_dir = "/home/mikro/.gemini/antigravity/brain/cd0299d2-f577-44b5-ba70-6946f83a4d0b/scratch/drawer"
+out_dir = os.path.dirname(os.path.abspath(__file__))
 
 with open(f"{out_dir}/drwr_payload.json") as f:
     meta = json.load(f)

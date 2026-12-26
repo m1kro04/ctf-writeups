@@ -1,8 +1,8 @@
 import sqlite3, json, zlib, hashlib, hmac, base64, struct, os
 from collections import defaultdict
 
-DB_PATH = "/home/mikro/Documents/ctf_s/Quarantine_Ward_Six.sqlite"
-SCRATCH_DIR = "/home/mikro/.gemini/antigravity/brain/cd0299d2-f577-44b5-ba70-6946f83a4d0b/scratch"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Quarantine_Ward_Six.sqlite")
+SCRATCH_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def load_notes():
     conn = sqlite3.connect(DB_PATH)

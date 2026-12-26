@@ -3,8 +3,8 @@ from collections import Counter, defaultdict
 import numpy as np
 from scipy.optimize import linprog, milp, LinearConstraint, Bounds
 
-WAV_PATH = '/home/mikro/Documents/ctf_s/Dead_Air_Hymn.wav'
-SCRATCH = '/home/mikro/.gemini/antigravity/brain/310e8aa9-2215-4e8a-8744-ff0fbd21eb83/scratch'
+WAV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Dead_Air_Hymn.wav")
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
 CACHE_PATH = os.path.join(SCRATCH, 'dah_cache.json')
 DOMAIN = b'DH'
 DISPATCH = 'DISPATCH-E02E116A84FBD5D1175F53FBC32DDDEB1A55AD55EF66B762'

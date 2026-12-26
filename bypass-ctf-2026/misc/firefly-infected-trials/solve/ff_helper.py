@@ -1,7 +1,8 @@
+import os
 import json, hashlib, hmac, struct, zlib, base64
 
-SCRATCH = "/home/mikro/.gemini/antigravity/brain/1cc03375-1554-422c-ba7e-6de36e9f19da/scratch"
-SRC_PATH = "/home/mikro/Documents/ctf_s/Firefly_Infected_Trials.json"
+SCRATCH = os.path.dirname(os.path.abspath(__file__))
+SRC_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Firefly_Infected_Trials.json")
 
 with open(SRC_PATH) as f:
     DATA = json.load(f)

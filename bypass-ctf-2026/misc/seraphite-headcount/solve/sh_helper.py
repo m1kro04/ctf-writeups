@@ -8,8 +8,8 @@ import struct
 import zlib
 from collections import defaultdict, deque
 
-CSV_PATH = "/home/mikro/Documents/ctf_s/Seraphite_Headcount.csv"
-OUT_DIR = "/home/mikro/.gemini/antigravity/brain/711c14cd-c294-46da-a7ce-10d920a6ec1c/scratch/sh"
+CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "challenge", "Seraphite_Headcount.csv")
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 PAGES_DIR = os.path.join(OUT_DIR, "pages")
 os.makedirs(PAGES_DIR, exist_ok=True)
 

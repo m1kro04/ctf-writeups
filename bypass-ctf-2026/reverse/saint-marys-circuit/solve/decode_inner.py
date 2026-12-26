@@ -1,9 +1,10 @@
+import os
 import hashlib
 import json
 import struct
 import zlib
 
-INNER_VCD = "/home/mikro/.gemini/antigravity/brain/50b4eb49-973c-4f33-93d2-b223fa6fcd01/scratch/inner_circuit.vcd"
+INNER_VCD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inner_circuit.vcd")
 
 ctrl = None
 state = {"A": 0, "B": 0, "C": 0, "D": 0, "E": 0}

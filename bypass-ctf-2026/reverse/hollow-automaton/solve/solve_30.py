@@ -1,5 +1,6 @@
+import os
 import json, sys, subprocess
-sys.path.insert(0, "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cvm
 
 recs = cvm.get_stage(30)
@@ -54,8 +55,8 @@ int main() {
     return 0;
 }
 '''
-    cpp_path = "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch/knap3d.cpp"
-    bin_path = "/home/mikro/.gemini/antigravity/brain/bbc265ca-a02a-4078-9b32-5d59bfd22223/scratch/knap3d"
+    cpp_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cpp", "knap3d.cpp")
+    bin_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cpp", "knap3d")
     open(cpp_path, "w").write(cpp)
     subprocess.run(["g++", "-O3", cpp_path, "-o", bin_path], check=True)
     lines = [f"{N} {B[0]} {B[1]} {B[2]}"]
