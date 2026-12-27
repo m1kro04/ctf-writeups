@@ -4,7 +4,7 @@
 | --- | --- |
 | **Category** | Cryptography |
 | **Points** | 150 |
-| **Author** | — |
+| **Author** | `Jack Sparrow` |
 | **Challenge File** | [`challenge/transmissions.json`](challenge/transmissions.json) (`432` B) |
 | **Solver** | [`solve/solve_forbidden_signal.py`](solve/solve_forbidden_signal.py) |
 | **Flag** | `BYPASS_CTF{053407e2800721e405e47803e978b8a6}` |

@@ -4,7 +4,7 @@
 | --- | --- |
 | **Category** | Reverse Engineering |
 | **Points** | 250 |
-| **Author** | — |
+| **Author** | `devjr` |
 | **Challenge File** | [`challenge/the-machine`](challenge/the-machine) (`27` KiB statically linked, stripped x86-64 ELF) |
 | **Solver** | [`solve/solve_machine.py`](solve/solve_machine.py) |
 | **Flag** | `BYPASS_CTF{the_machine_that_never_ran_remembers_who_moved_first}` |

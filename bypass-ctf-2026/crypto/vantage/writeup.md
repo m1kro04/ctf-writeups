@@ -4,7 +4,7 @@
 | --- | --- |
 | **Category** | Cryptography |
 | **Points** | 200 |
-| **Author** | — |
+| **Author** | `devjr` |
 | **Challenge Files** | [`challenge/cipher.py`](challenge/cipher.py) (`2,577` B), [`challenge/output.txt`](challenge/output.txt) (`297` B) |
 | **Solver** | [`solve/solve_vantage.py`](solve/solve_vantage.py) |
 | **Flag** | `BYPASS_CTF{4ff1n3_c1ph3r_f4k3_sb0x_l1n34r_br34k_129_qu3r13s}` |
