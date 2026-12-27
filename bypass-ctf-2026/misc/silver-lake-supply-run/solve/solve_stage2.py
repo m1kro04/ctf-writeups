@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from scipy.optimize import milp, LinearConstraint, Bounds
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "steganography", "a-photograph-for-sarah", "solve")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "forensics", "a-photograph-for-sarah", "solve")))
 import auto_solve as sarah_solvers
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "silver_lake")

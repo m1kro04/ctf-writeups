@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Category** | Steganography |
+| **Category** | Cryptography |
 | **Points** | 150 |
 | **Author** | `4N5H-007` |
 | **Challenge File** | [`challenge/The_Shifting_Transmission.avi`](challenge/The_Shifting_Transmission.avi) (`43.59 MiB`) |

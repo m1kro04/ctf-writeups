@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Category** | Reverse Engineering |
+| **Category** | Hardware |
 | **Points** | 150 |
 | **Author** | `Jack Sparrow` |
 | **Challenge File** | [`challenge/handout.zip`](challenge/handout.zip) (`767 B`) |

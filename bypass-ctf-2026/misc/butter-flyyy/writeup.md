@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Category** | Steganography |
+| **Category** | Miscellaneous |
 | **Points** | 150 |
 | **Author** | `Jack Sparrow` |
 | **Challenge File** | [`challenge/butterflyy.zip`](challenge/butterflyy.zip) (`1.3` MiB: 5 vertical PNG strips) |

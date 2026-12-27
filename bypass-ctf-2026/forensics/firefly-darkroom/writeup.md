@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Category** | Steganography |
+| **Category** | Forensics |
 | **Points** | 150 |
 | **Author** | `jasuskixd` |
 | **Challenge File** | [`challenge/Firefly_Darkroom.bmp`](challenge/Firefly_Darkroom.bmp) (`626.8 KiB`) |

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Category** | Steganography |
+| **Category** | Forensics |
 | **Points** | 100 |
 | **Author** | `jasuskixd` |
 | **Challenge File** | [`challenge/A_Photograph_for_Sarah.bmp`](challenge/A_Photograph_for_Sarah.bmp) (`699.0 KiB`) |

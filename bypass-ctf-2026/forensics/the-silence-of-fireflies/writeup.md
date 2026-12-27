@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Category** | Steganography |
+| **Category** | Forensics |
 | **Points** | 150 |
 | **Author** | `4N5H-007` |
 | **Challenge File** | [`challenge/The_Silence_of_Fireflies.zip`](challenge/The_Silence_of_Fireflies.zip) (`1.21 MiB`) |
