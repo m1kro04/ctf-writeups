@@ -2,7 +2,7 @@
 
 > [← Back to all CTFs](../README.md)
 
-Complete, detailed writeups (covering initial reconnaissance, exact mathematical/forensic/hardware/binary reasoning, tools and libraries used, compiled C/C++ accelerators, complete per-stage inventories, and reproduction steps), portable solver scripts, visual evidence, and original challenge files for all **64 solved challenges (10,200 points)** across all **9 official categories** from **Bypass CTF 2026** (AIT Pune).
+Complete, detailed writeups (covering initial reconnaissance, exact mathematical/forensic/hardware/binary reasoning, tools and libraries used, compiled C/C++ accelerators, complete per-stage inventories, and reproduction steps), portable solver scripts, visual evidence, and original challenge files for all **66 solved challenges (10,700 points)** across all **9 official categories** from **Bypass CTF 2026** (AIT Pune).
 
 ## Solved Challenges Summary
 
@@ -72,8 +72,10 @@ Complete, detailed writeups (covering initial reconnaissance, exact mathematical
 | 62 | Steganography | **Dead Air Hymn** | 200 | `jasuskixd` | [writeup.md](steganography/dead-air-hymn/writeup.md) | `BYPASS_CTF{dead_air_hymn_1d946854842a069aa56e4dec90da72fb}` |
 | 63 | Steganography | **Nocturne Relay** | 250 | `jasuskixd` | [writeup.md](steganography/nocturne-relay/writeup.md) | `BYPASS_CTF{nocturne_relay_155faf4e66694bf62f8d6094d2c275e6}` |
 | 64 | Web | **Build Games** | 100 | `devjr` | [writeup.md](web/build-games/writeup.md) | `BYPASS_CTF{1d0r_pl4y3r_l0ck3r_1d_sw4p}` |
+| 65 | Web | **Internal Ops Panel** | 250 | `devjr` | [writeup.md](web/internal-ops-panel/writeup.md) | `BYPASS{58130d67d982fefba89c091e26530536}` |
+| 66 | Web | **Need To Know** | 250 | `devjr` | [writeup.md](web/need-to-know/writeup.md) | `bypass{f1c7d2bb1aa2a930fc7bf031}` |
 
-**Total Points Documented:** `10,200` (64/64 documented challenges)
+**Total Points Documented:** `10,700` (66/66 documented challenges)
 
 ---
 
@@ -154,7 +156,9 @@ bypass-ctf-2026/
 │   ├── the-ladder-tax/
 │   └── the-last-exposure/
 └── web/
-    └── build-games/
+    ├── build-games/
+    ├── internal-ops-panel/
+    └── need-to-know/
 ```
 
 Each challenge folder contains:

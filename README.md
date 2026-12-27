@@ -10,7 +10,7 @@ Each competition lives in its own top-level directory with a dedicated `README.m
 
 | Competition | Date | Solved Tasks | Total Points | Categories Covered | Directory |
 | --- | :---: | :-: | :-: | --- | --- |
-| **Bypass CTF 2026** (AIT Pune) | 2026 | 64 | 10,200 | Cryptography, Forensics, Hardware, Miscellaneous, OSINT, Pwn, Reverse Engineering, Steganography, Web | [`bypass-ctf-2026/`](bypass-ctf-2026/README.md) |
+| **Bypass CTF 2026** (AIT Pune) | 2026 | 66 | 10,700 | Cryptography, Forensics, Hardware, Miscellaneous, OSINT, Pwn, Reverse Engineering, Steganography, Web | [`bypass-ctf-2026/`](bypass-ctf-2026/README.md) |
 
 ---
 
@@ -43,4 +43,4 @@ ctf-writeups/
 | **Pwn** (2) | [Cuttlefish](bypass-ctf-2026/pwn/cuttlefish/writeup.md) (100), [Reliquary](bypass-ctf-2026/pwn/reliquary/writeup.md) (150) |
 | **Reverse Engineering** (8) | [Emergency Interlock](bypass-ctf-2026/reverse/emergency-interlock/writeup.md) (100), [Jackson Gatekeeper](bypass-ctf-2026/reverse/jackson-gatekeeper/writeup.md) (100), [Pittsburgh Checkpoint](bypass-ctf-2026/reverse/pittsburgh-checkpoint/writeup.md) (150), [Saint Mary's Circuit](bypass-ctf-2026/reverse/saint-marys-circuit/writeup.md) (150), [Hollow Automaton](bypass-ctf-2026/reverse/hollow-automaton/writeup.md) (200), [tweaked](bypass-ctf-2026/reverse/tweaked/writeup.md) (200), [Clockwork Requiem](bypass-ctf-2026/reverse/clockwork-requiem/writeup.md) (250), [The Machine That Never Ran](bypass-ctf-2026/reverse/the-machine-that-never-ran/writeup.md) (250) |
 | **Steganography** (8) | [The Breath we lost](bypass-ctf-2026/steganography/the-breath-we-lost/writeup.md) (100), [The Last Exposure](bypass-ctf-2026/steganography/the-last-exposure/writeup.md) (100), [The Brick Tax](bypass-ctf-2026/steganography/the-brick-tax/writeup.md) (150), [The Colours We Lost](bypass-ctf-2026/steganography/the-colours-we-lost/writeup.md) (150), [The Drawer Ledger](bypass-ctf-2026/steganography/the-drawer-ledger/writeup.md) (150), [The Ladder Tax](bypass-ctf-2026/steganography/the-ladder-tax/writeup.md) (150), [Dead Air Hymn](bypass-ctf-2026/steganography/dead-air-hymn/writeup.md) (200), [Nocturne Relay](bypass-ctf-2026/steganography/nocturne-relay/writeup.md) (250) |
-| **Web** (1) | [Build Games](bypass-ctf-2026/web/build-games/writeup.md) (100) |
+| **Web** (3) | [Build Games](bypass-ctf-2026/web/build-games/writeup.md) (100), [Internal Ops Panel](bypass-ctf-2026/web/internal-ops-panel/writeup.md) (250), [Need To Know](bypass-ctf-2026/web/need-to-know/writeup.md) (250) |
