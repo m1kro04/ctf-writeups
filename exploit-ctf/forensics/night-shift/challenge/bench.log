@@ -1,0 +1,9 @@
+09 Oct 22:05:14  re-seat H27 C81; image all channels, no rephase
+read order: H27 G10 C81 F92
+serial  physical pointer at sync  / reference stripe / config
+H27  0201  0184  saved
+C81  0193  0184  saved
+F92  0230  0184  saved
+G10  0215  0184  factory
+G10  0153  0184  saved
+zone split: 0x4000 stripes. import B from spare controller. independent map.
